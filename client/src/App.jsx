@@ -12,11 +12,13 @@ import QuotationView from './pages/QuotationView';
 export default function App() {
   return (
     <BrowserRouter>
-      <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', background: '#F4F6FB' }}>
-        <Sidebar />
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 }}>
+      <div style={{ display: 'flex', minHeight: '100vh', background: '#F4F6FB' }}>
+        <div style={{ position: 'sticky', top: 0, height: '100vh', flexShrink: 0 }}>
+          <Sidebar />
+        </div>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
           <TopBar />
-          <main style={{ flex: 1, overflowY: 'auto', background: '#F4F6FB', minHeight: 0 }}>
+          <main style={{ flex: 1, background: '#F4F6FB' }}>
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/items" element={<Items />} />
