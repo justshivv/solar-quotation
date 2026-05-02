@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const { initDb } = require('./db');
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -9,14 +10,24 @@ app.use('/api/items', require('./routes/items'));
 app.use('/api/customers', require('./routes/customers'));
 app.use('/api/quotations', require('./routes/quotations'));
 
-app.get('/api/stats', (req, res) => {
-  const db = require('./db');
-  const data = db.read();
-  res.json({
-    items: data.items.length,
-    customers: data.customers.length,
-    quotations: data.quotations.length,
-  });
+app.get('/api/stats', async (req, res) => {
+  try {
+    const { getDb } = require('./db');
+    const db = await getDb();
+    
+    const itemsCount = await db.get('SELECT COUNT(*) as count FROM items');
+    const customersCount = await db.get('SELECT COUNT(*) as count FROM customers');
+    const quotationsCount = await db.get('SELECT COUNT(*) as count FROM quotations');
+    
+    res.json({
+      items: itemsCount.count,
+      customers: customersCount.count,
+      quotations: quotationsCount.count,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Failed to fetch stats' });
+  }
 });
 
 // Serve static frontend files
@@ -28,4 +39,10 @@ app.get('*', (req, res) => {
 });
 
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => console.log(`SS Solar Solutions API running on http://localhost:${PORT}`));
+
+// Initialize DB then start server
+initDb().then(() => {
+  app.listen(PORT, () => console.log(`SS Solar Solutions API running on http://localhost:${PORT}`));
+}).catch(err => {
+  console.error('Failed to initialize database:', err);
+});

@@ -305,7 +305,7 @@ export default function NewQuotation() {
 
       {/* STEP 3: Pricing */}
       {step === 3 && (
-        <div className="max-w-2xl">
+        <div className="max-w-2xl pb-16">
           <div className="card mb-4">
             <h2 className="text-base font-semibold text-navy mb-4">Project Details</h2>
             <div className="grid grid-cols-2 gap-4">
