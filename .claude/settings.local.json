@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Command node, npm -ErrorAction SilentlyContinue | Select-Object Name, Source; [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"Machine\"\\) -split \";\" | Select-String -Pattern \"node|npm\" -SimpleMatch)",
+      "PowerShell(Get-ChildItem \"C:\\\\Program Files\\\\nodejs\" -ErrorAction SilentlyContinue; Get-ChildItem \"C:\\\\Program Files \\(x86\\)\\\\nodejs\" -ErrorAction SilentlyContinue; Get-ChildItem \"$env:APPDATA\\\\npm\" -ErrorAction SilentlyContinue; Get-ChildItem \"$env:LOCALAPPDATA\\\\Programs\\\\nodejs\" -ErrorAction SilentlyContinue)",
+      "PowerShell(node --version 2>&1)",
+      "PowerShell($env:PATH -split \";\" | Sort-Object | Get-Unique | Where-Object { $_ -ne \"\" })",
+      "PowerShell(Set-Location \"D:\\\\PROJECTS\\\\SS SOLAR SOLUTIONS\\\\QUOTATION MAKER\"; $env:PATH = \"C:\\\\Program Files\\\\nodejs;\" + $env:PATH; npm install 2>&1)",
+      "PowerShell(Set-Location \"D:\\\\PROJECTS\\\\SS SOLAR SOLUTIONS\\\\QUOTATION MAKER\"; $env:PATH = \"C:\\\\Program Files\\\\nodejs;\" + $env:PATH; Start-Process -FilePath \"C:\\\\Program Files\\\\nodejs\\\\node.exe\" -ArgumentList \"server/index.js\" -WorkingDirectory \"D:\\\\PROJECTS\\\\SS SOLAR SOLUTIONS\\\\QUOTATION MAKER\" -WindowStyle Minimized; Start-Sleep -Seconds 2; try { $r = Invoke-WebRequest -Uri \"http://localhost:3001/api/stats\" -UseBasicParsing; Write-Host \"Backend OK: $\\($r.Content\\)\" } catch { Write-Host \"Backend error: $_\" })"
+    ]
+  }
+}
